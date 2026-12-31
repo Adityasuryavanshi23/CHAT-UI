@@ -22,8 +22,8 @@ jobs:
 
       - name: Run check
         run: |
-          if [ "${{ inputs.should_fail }}" = "true" ]; then
-            echo "Simulated CI failure"
+          echo "Simulated CI failure"
+          exit 1
             exit 1
           fi
           echo "CI passed successfully!"
