@@ -1,0 +1,29 @@
+name: CI Test
+
+on:
+  push:
+    branches: [main, "**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      should_fail:
+        description: "Tick this to test a failed pipeline"
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  test-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run check
+        run: |
+          if [ "${{ inputs.should_fail }}" = "true" ]; then
+            echo "Simulated CI failure"
+            exit 1
+          fi
+          echo "CI passed successfully!"
