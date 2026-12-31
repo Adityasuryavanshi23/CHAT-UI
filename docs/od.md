@@ -1,8 +1,8 @@
 # od
 
-od
-W
-D
-WAD
-WA
-Dwad
+od\
+D\
+WA\
+DWA\
+D\
+wad
